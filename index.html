@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Antra 🎂❤️</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+    overflow: hidden;
+    position: relative;
+    padding: 10px;
+  }
+
+  h1 {
+    color: white;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  button {
+    background-color: #ff4b5c;
+    border: none;
+    color: white;
+    padding: 12px 18px;
+    font-size: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: transform 0.2s ease;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    background-color: #ff2e44;
+  }
+
+  .letter, .game, .endScreen {
+    display: none;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    font-size: 1rem;
+    line-height: 1.5;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Floating hearts background */
+  .heart {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  /* Game styling */
+  #gameArea {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    border: 2px solid #ff4b5c;
+    border-radius: 15px;
+    margin-top: 15px;
+    overflow: hidden;
+    background: #ffeaea;
+  }
+
+  .balloon {
+    position: absolute;
+    padding: 8px 12px;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    animation: rise 6s linear forwards;
+    font-size: 0.9rem;
+  }
+
+  .ayushi { background: #ff4b5c; }
+  .pranav { background: #4CAF50; }
+
+  @keyframes rise {
+    from { bottom: -40px; }
+    to { bottom: 100%; }
+  }
+
+  @media(max-width: 420px){
+    h1 { font-size: 1.6rem; }
+    button { font-size: 0.95rem; padding: 10px 14px; }
+    .letter, .game, .endScreen { font-size: 0.95rem; padding: 18px; max-width: 320px; }
+    #gameArea { height: 250px; }
+  }
+</style>
+</head>
+<body>
+<div id="content">
+  <h1>🎉 Happy Birthday My Strawberry Antra ❤️</h1>
+  <button onclick="showLetter()">Click to open your surprise 💌</button>
+  
+  <div class="letter" id="letter">
+    <p>
+      I love you antra, I love you soooooo much my chotuuu thanks for being there for me when no one was willing to be there.  
+      I know what's going on at your home and genuinely I have never seen a girl so strong, always be my girl and always be this strong antra.  
+      If you need any help like any help I'm always there (this is a hint of what I like).  
+      Again I love youuuuuu so muchhhh my babyyyyyyy thanks for making my life special.  
+      I manifest us together like this forever. From the day I texted you I knew you were the one baby, I still remember when you told me about your feelings, I couldn't catch hints back then but I can do it very well now.  
+      Baby never say what you said to me a few months back, I don't need you and all that, it makes me feel sad, but I still say because these words are not yours, they are someone else's — my antra will never say this to me.  
+      Again thanks for making my boring life super duper fun and I'm excited for the trip. 🍓🍓🍓🤠
+    </p>
+    <button onclick="startGame()">Kill Ayushi to Save Pranav 🎮</button>
+  </div>
+
+  <div class="game" id="game">
+    <h2>🎈 See how many Ayushi's you can kill and how many Pranav's you can save 🎈</h2>
+    <p>Score: <span id="score">0</span></p>
+    <div id="gameArea"></div>
+  </div>
+
+  <div class="endScreen" id="endScreen">
+    <h2>⏰ Time’s up!</h2>
+    <p>Your final score: <span id="finalScore">0</span></p>
+    <p>Great job saving Pranav and killing Ayushi 😆</p>
+    <button onclick="restartGame()">Play Again 🎮</button>
+  </div>
+</div>
+
+<script>
+  function showLetter() {
+    document.getElementById("letter").style.display = "block";
+  }
+
+  // Hearts animation
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, 6000);
+  }
+  setInterval(createHeart, 500);
+
+  // Game
+  let score = 0, gameInterval, gameTimer;
+
+  function startGame() {
+    score = 0;
+    document.getElementById("score").textContent = score;
+    document.getElementById("letter").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    document.getElementById("endScreen").style.display = "none";
+
+    gameInterval = setInterval(spawnBalloon, 1000);
+    gameTimer = setTimeout(endGame, 10000); // 10 seconds
+  }
+
+  function spawnBalloon() {
+    const gameArea = document.getElementById("gameArea");
+    const balloon = document.createElement("div");
+    balloon.classList.add("balloon");
+
+    if (Math.random() > 0.5) {
+      balloon.classList.add("ayushi");
+      balloon.textContent = "Ayushi";
+      balloon.onclick = () => {
+        score++;
+        document.getElementById("score").textContent = score;
+        balloon.remove();
+      };
+    } else {
+      balloon.classList.add("pranav");
+      balloon.textContent = "Pranav";
+      balloon.onclick = () => {
+        score--;
+        document.getElementById("score").textContent = score;
+        balloon.remove();
+      };
+    }
+
+    balloon.style.left = Math.random() * 90 + "%";
+    gameArea.appendChild(balloon);
+    setTimeout(() => { if(balloon.parentElement) balloon.remove(); }, 6000);
+  }
+
+  function endGame() {
+    clearInterval(gameInterval);
+    clearTimeout(gameTimer);
+    document.getElementById("game").style.display = "none";
+    document.getElementById("endScreen").style.display = "block";
+    document.getElementById("finalScore").textContent = score;
+  }
+
+  function restartGame() {
+    startGame();
+  }
+</script>
+</body>
+</html>
